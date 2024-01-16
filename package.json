@@ -1,0 +1,11 @@
+{
+  "name": "cadence-crm",
+  "version": "2.1.0",
+  "description": "A sales CRM: accounts, pipeline, forecasting, lead scoring and sequences",
+  "main": "src/index.js",
+  "scripts": { "test": "node test/run.js", "start": "node src/http/server.js", "lint": "eslint src test" },
+  "dependencies": { "express": "^4.18.0", "pg": "^8.11.0" },
+  "devDependencies": { "eslint": "^8.50.0" },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
