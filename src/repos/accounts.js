@@ -1,0 +1,20 @@
+'use strict';
+
+// Repository for `accounts`.
+function create(store, data) {
+  return store.insert('accounts', {
+    org_id: data.org_id,
+    owner_id: data.owner_id,
+    name: data.name,
+    domain: data.domain,
+    industry: data.industry,
+    employees: data.employees,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('accounts', id);
+}
+
+module.exports = { create, get };
