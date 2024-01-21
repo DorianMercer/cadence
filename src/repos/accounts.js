@@ -21,4 +21,8 @@ function list(store) {
   return store.all('accounts');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('accounts', (a) => a.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
