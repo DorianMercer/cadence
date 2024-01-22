@@ -25,4 +25,8 @@ function byOrg(store, orgId) {
   return store.find('accounts', (a) => a.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function byOwner(store, ownerId) {
+  return store.find('accounts', (a) => a.owner_id === ownerId);
+}
+
+module.exports = { create, get, list, byOrg, byOwner };
