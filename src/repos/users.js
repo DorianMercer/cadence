@@ -24,4 +24,8 @@ function byOrg(store, orgId) {
   return store.find('users', (u) => u.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function byTeam(store, teamId) {
+  return store.find('users', (u) => u.team_id === teamId);
+}
+
+module.exports = { create, get, list, byOrg, byTeam };
