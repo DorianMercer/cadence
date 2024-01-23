@@ -28,4 +28,8 @@ function byTeam(store, teamId) {
   return store.find('users', (u) => u.team_id === teamId);
 }
 
-module.exports = { create, get, list, byOrg, byTeam };
+function update(store, id, patch) {
+  return store.update('users', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, byTeam, update };
