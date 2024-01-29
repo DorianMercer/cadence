@@ -33,4 +33,8 @@ function update(store, id, patch) {
   return store.update('accounts', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, byOwner, update };
+function remove(store, id) {
+  return store.remove('accounts', id);
+}
+
+module.exports = { create, get, list, byOrg, byOwner, update, remove };
