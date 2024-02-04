@@ -13,4 +13,8 @@ function get(store, id) {
   return store.get('lead_sources', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('lead_sources');
+}
+
+module.exports = { create, get, list };
