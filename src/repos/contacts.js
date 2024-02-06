@@ -20,4 +20,8 @@ function list(store) {
   return store.all('contacts');
 }
 
-module.exports = { create, get, list };
+function byAccount(store, accountId) {
+  return store.find('contacts', (c) => c.account_id === accountId);
+}
+
+module.exports = { create, get, list, byAccount };
