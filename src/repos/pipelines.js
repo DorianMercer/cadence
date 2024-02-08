@@ -13,4 +13,8 @@ function get(store, id) {
   return store.get('pipelines', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('pipelines');
+}
+
+module.exports = { create, get, list };
