@@ -24,4 +24,8 @@ function byAccount(store, accountId) {
   return store.find('contacts', (c) => c.account_id === accountId);
 }
 
-module.exports = { create, get, list, byAccount };
+function byEmail(store, email) {
+  return store.findOne('contacts', (c) => c.email === email);
+}
+
+module.exports = { create, get, list, byAccount, byEmail };
