@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `deal_contacts`.
+function create(store, data) {
+  return store.insert('deal_contacts', {
+    deal_id: data.deal_id,
+    contact_id: data.contact_id,
+    role: data.role,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('deal_contacts', id);
+}
+
+module.exports = { create, get };
