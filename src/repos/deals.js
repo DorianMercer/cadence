@@ -1,0 +1,22 @@
+'use strict';
+
+// Repository for `deals`.
+function create(store, data) {
+  return store.insert('deals', {
+    account_id: data.account_id,
+    pipeline_id: data.pipeline_id,
+    stage_id: data.stage_id,
+    owner_id: data.owner_id,
+    title: data.title,
+    amount_cents: data.amount_cents,
+    close_month: data.close_month,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('deals', id);
+}
+
+module.exports = { create, get };
