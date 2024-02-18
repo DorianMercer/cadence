@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('deal_contacts', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('deal_contacts');
+}
+
+module.exports = { create, get, list };
