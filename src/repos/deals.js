@@ -23,4 +23,8 @@ function list(store) {
   return store.all('deals');
 }
 
-module.exports = { create, get, list };
+function byOwner(store, ownerId) {
+  return store.find('deals', (d) => d.owner_id === ownerId);
+}
+
+module.exports = { create, get, list, byOwner };
