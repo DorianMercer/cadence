@@ -23,4 +23,8 @@ function byPipeline(store, pipelineId) {
   return store.find('stages', (s) => s.pipeline_id === pipelineId).sort((a,b)=> a.position - b.position);
 }
 
-module.exports = { create, get, list, byPipeline };
+function update(store, id, patch) {
+  return store.update('stages', id, patch);
+}
+
+module.exports = { create, get, list, byPipeline, update };
