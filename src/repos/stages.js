@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('stages', id, patch);
 }
 
-module.exports = { create, get, list, byPipeline, update };
+function remove(store, id) {
+  return store.remove('stages', id);
+}
+
+module.exports = { create, get, list, byPipeline, update, remove };
