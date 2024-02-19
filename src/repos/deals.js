@@ -27,4 +27,8 @@ function byOwner(store, ownerId) {
   return store.find('deals', (d) => d.owner_id === ownerId);
 }
 
-module.exports = { create, get, list, byOwner };
+function byAccount(store, accountId) {
+  return store.find('deals', (d) => d.account_id === accountId);
+}
+
+module.exports = { create, get, list, byOwner, byAccount };
