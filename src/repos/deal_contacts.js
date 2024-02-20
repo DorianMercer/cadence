@@ -22,4 +22,8 @@ function byDeal(store, dealId) {
   return store.find('deal_contacts', (x) => x.deal_id === dealId);
 }
 
-module.exports = { create, get, list, byDeal };
+function update(store, id, patch) {
+  return store.update('deal_contacts', id, patch);
+}
+
+module.exports = { create, get, list, byDeal, update };
