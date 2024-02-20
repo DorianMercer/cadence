@@ -31,4 +31,8 @@ function byAccount(store, accountId) {
   return store.find('deals', (d) => d.account_id === accountId);
 }
 
-module.exports = { create, get, list, byOwner, byAccount };
+function byStage(store, stageId) {
+  return store.find('deals', (d) => d.stage_id === stageId);
+}
+
+module.exports = { create, get, list, byOwner, byAccount, byStage };
