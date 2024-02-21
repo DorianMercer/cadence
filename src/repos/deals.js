@@ -35,4 +35,8 @@ function byStage(store, stageId) {
   return store.find('deals', (d) => d.stage_id === stageId);
 }
 
-module.exports = { create, get, list, byOwner, byAccount, byStage };
+function update(store, id, patch) {
+  return store.update('deals', id, patch);
+}
+
+module.exports = { create, get, list, byOwner, byAccount, byStage, update };
