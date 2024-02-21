@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('deal_contacts', id, patch);
 }
 
-module.exports = { create, get, list, byDeal, update };
+function remove(store, id) {
+  return store.remove('deal_contacts', id);
+}
+
+module.exports = { create, get, list, byDeal, update, remove };
