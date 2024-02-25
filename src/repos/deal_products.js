@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('deal_products', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('deal_products');
+}
+
+module.exports = { create, get, list };
