@@ -19,4 +19,8 @@ function list(store) {
   return store.all('deal_products');
 }
 
-module.exports = { create, get, list };
+function byDeal(store, dealId) {
+  return store.find('deal_products', (l) => l.deal_id === dealId);
+}
+
+module.exports = { create, get, list, byDeal };
