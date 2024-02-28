@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `tasks`.
+function create(store, data) {
+  return store.insert('tasks', {
+    user_id: data.user_id,
+    deal_id: data.deal_id,
+    title: data.title,
+    due_on: data.due_on,
+    done: data.done,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('tasks', id);
+}
+
+module.exports = { create, get };
