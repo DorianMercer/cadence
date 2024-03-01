@@ -21,4 +21,8 @@ function list(store) {
   return store.all('activities');
 }
 
-module.exports = { create, get, list };
+function byAccount(store, accountId) {
+  return store.find('activities', (a) => a.account_id === accountId);
+}
+
+module.exports = { create, get, list, byAccount };
