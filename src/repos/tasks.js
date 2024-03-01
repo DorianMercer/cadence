@@ -20,4 +20,8 @@ function list(store) {
   return store.all('tasks');
 }
 
-module.exports = { create, get, list };
+function byUser(store, userId) {
+  return store.find('tasks', (t) => t.user_id === userId);
+}
+
+module.exports = { create, get, list, byUser };
