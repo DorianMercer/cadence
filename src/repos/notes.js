@@ -18,4 +18,8 @@ function list(store) {
   return store.all('notes');
 }
 
-module.exports = { create, get, list };
+function byAccount(store, accountId) {
+  return store.find('notes', (n) => n.account_id === accountId);
+}
+
+module.exports = { create, get, list, byAccount };
