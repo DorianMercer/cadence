@@ -22,4 +22,8 @@ function byAccount(store, accountId) {
   return store.find('notes', (n) => n.account_id === accountId);
 }
 
-module.exports = { create, get, list, byAccount };
+function update(store, id, patch) {
+  return store.update('notes', id, patch);
+}
+
+module.exports = { create, get, list, byAccount, update };
