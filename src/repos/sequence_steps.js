@@ -19,4 +19,8 @@ function list(store) {
   return store.all('sequence_steps');
 }
 
-module.exports = { create, get, list };
+function bySequence(store, sequenceId) {
+  return store.find('sequence_steps', (s) => s.sequence_id === sequenceId).sort((a,b)=> a.day - b.day);
+}
+
+module.exports = { create, get, list, bySequence };
