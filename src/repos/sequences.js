@@ -22,4 +22,8 @@ function byOrg(store, orgId) {
   return store.find('sequences', (s) => s.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function update(store, id, patch) {
+  return store.update('sequences', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, update };
