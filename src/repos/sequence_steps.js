@@ -23,4 +23,8 @@ function bySequence(store, sequenceId) {
   return store.find('sequence_steps', (s) => s.sequence_id === sequenceId).sort((a,b)=> a.day - b.day);
 }
 
-module.exports = { create, get, list, bySequence };
+function update(store, id, patch) {
+  return store.update('sequence_steps', id, patch);
+}
+
+module.exports = { create, get, list, bySequence, update };
