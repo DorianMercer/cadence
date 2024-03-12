@@ -19,4 +19,8 @@ function list(store) {
   return store.all('sequence_enrollments');
 }
 
-module.exports = { create, get, list };
+function bySequence(store, sequenceId) {
+  return store.find('sequence_enrollments', (e) => e.sequence_id === sequenceId);
+}
+
+module.exports = { create, get, list, bySequence };
