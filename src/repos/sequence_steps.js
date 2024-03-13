@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('sequence_steps', id, patch);
 }
 
-module.exports = { create, get, list, bySequence, update };
+function remove(store, id) {
+  return store.remove('sequence_steps', id);
+}
+
+module.exports = { create, get, list, bySequence, update, remove };
