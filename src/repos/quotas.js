@@ -18,4 +18,8 @@ function list(store) {
   return store.all('quotas');
 }
 
-module.exports = { create, get, list };
+function byUser(store, userId) {
+  return store.find('quotas', (q) => q.user_id === userId);
+}
+
+module.exports = { create, get, list, byUser };
