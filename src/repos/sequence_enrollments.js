@@ -23,4 +23,8 @@ function bySequence(store, sequenceId) {
   return store.find('sequence_enrollments', (e) => e.sequence_id === sequenceId);
 }
 
-module.exports = { create, get, list, bySequence };
+function update(store, id, patch) {
+  return store.update('sequence_enrollments', id, patch);
+}
+
+module.exports = { create, get, list, bySequence, update };
