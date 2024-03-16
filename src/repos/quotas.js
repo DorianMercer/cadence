@@ -22,4 +22,8 @@ function byUser(store, userId) {
   return store.find('quotas', (q) => q.user_id === userId);
 }
 
-module.exports = { create, get, list, byUser };
+function update(store, id, patch) {
+  return store.update('quotas', id, patch);
+}
+
+module.exports = { create, get, list, byUser, update };
