@@ -1,0 +1,6 @@
+CREATE TABLE tags (
+  id BIGSERIAL PRIMARY KEY,
+  org_id BIGINT NOT NULL REFERENCES organizations(id),
+  name TEXT NOT NULL,
+  color TEXT NOT NULL DEFAULT '#2563eb'
+);
