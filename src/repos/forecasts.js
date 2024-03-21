@@ -19,4 +19,8 @@ function list(store) {
   return store.all('forecasts');
 }
 
-module.exports = { create, get, list };
+function byUser(store, userId) {
+  return store.find('forecasts', (f) => f.user_id === userId);
+}
+
+module.exports = { create, get, list, byUser };
