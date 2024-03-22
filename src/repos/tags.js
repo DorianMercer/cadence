@@ -18,4 +18,8 @@ function list(store) {
   return store.all('tags');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('tags', (t) => t.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
