@@ -1,0 +1,18 @@
+'use strict';
+const { Store } = require('../src/store');
+const pipelines = require('../src/repos/pipelines');
+const stages = require('../src/repos/stages');
+const deals = require('../src/repos/deals');
+const { weightedPipeline, categories } = require('../src/services/forecasting');
+const store = new Store();
+const pl = pipelines.create(store, { org_id: 1, name: 'New Business' });
+const s30 = stages.create(store, { pipeline_id: pl.id, name: 'Discovery', position: 1, probability: 30 });
+const s70 = stages.create(store, { pipeline_id: pl.id, name: 'Proposal', position: 2, probability: 70 });
+deals.create(store, { account_id: 1, pipeline_id: pl.id, stage_id: s30.id, owner_id: 5, title: 'A', amount_cents: 1000000, close_month: '2024-06', status: 'open' });
+deals.create(store, { account_id: 2, pipeline_id: pl.id, stage_id: s70.id, owner_id: 5, title: 'B', amount_cents: 2000000, close_month: '2024-06', status: 'open' });
+deals.create(store, { account_id: 3, pipeline_id: pl.id, stage_id: s70.id, owner_id: 5, title: 'C', amount_cents: 500000, close_month: '2024-06', status: 'won' });
+check(weightedPipeline(store, 5, '2024-06') === 300000 + 1400000, 'weighted = 1m*.3 + 2m*.7');
+const c = categories(store, 5, '2024-06');
+check(c.won === 500000, 'closed won');
+check(c.commit === 500000 + 2000000, 'commit = won + >=70% open');
+check(c.bestCase === 500000 + 3000000, 'best case = won + >=30% open');
