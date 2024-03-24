@@ -1,0 +1,13 @@
+'use strict';
+const { Store } = require('../src/store');
+const leads = require('../src/repos/leads');
+const { scoreLead, qualify } = require('../src/services/leadscoring');
+const store = new Store();
+const hot = scoreLead({ company_size: 800, budget_cents: 6000000, engagement: 40 });
+check(hot.score === 30 + 25 + 40, 'big + budget + engaged');
+check(hot.grade === 'A' && hot.salesReady, 'grade A is sales-ready');
+const cold = scoreLead({ company_size: 5, budget_cents: 100000, engagement: 5 });
+check(cold.grade === 'D' && !cold.salesReady, 'small + no budget -> D');
+const lead = leads.create(store, { org_id: 1, source_id: 1, owner_id: 5, name: 'X', company: 'Acme', email: 'x@acme.test', company_size: 800, budget_cents: 6000000, engagement: 40, status: 'new' });
+qualify(store, lead);
+check(leads.get(store, lead.id).status === 'qualified', 'sales-ready lead is qualified');
