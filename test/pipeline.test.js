@@ -1,0 +1,18 @@
+'use strict';
+const { Store } = require('../src/store');
+const pipelines = require('../src/repos/pipelines');
+const stages = require('../src/repos/stages');
+const deals = require('../src/repos/deals');
+const { advance, win, lose, stageCounts } = require('../src/services/pipeline');
+const store = new Store();
+const pl = pipelines.create(store, { org_id: 1, name: 'NB' });
+const s1 = stages.create(store, { pipeline_id: pl.id, name: 'Discovery', position: 1, probability: 20 });
+const s2 = stages.create(store, { pipeline_id: pl.id, name: 'Proposal', position: 2, probability: 60 });
+const d = deals.create(store, { account_id: 1, pipeline_id: pl.id, stage_id: s1.id, owner_id: 5, title: 'A', amount_cents: 500000, close_month: '2024-06', status: 'open' });
+deals.create(store, { account_id: 2, pipeline_id: pl.id, stage_id: s2.id, owner_id: 5, title: 'B', amount_cents: 300000, close_month: '2024-06', status: 'open' });
+advance(store, d, s2.id);
+const counts = stageCounts(store, pl.id);
+check(counts[0].count === 0 && counts[1].count === 2, 'both deals now in Proposal');
+check(counts[1].value === 800000, 'stage value sums amounts');
+win(store, d);
+check(deals.get(store, d.id).status === 'won', 'deal won');
