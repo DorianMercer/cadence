@@ -1,0 +1,13 @@
+'use strict';
+const { Store } = require('../src/store');
+const steps = require('../src/repos/sequence_steps');
+const { nextStep, isDue } = require('../src/services/sequencing');
+const store = new Store();
+steps.create(store, { sequence_id: 1, day: 0, kind: 'email', template: 'intro' });
+steps.create(store, { sequence_id: 1, day: 3, kind: 'call', template: '' });
+steps.create(store, { sequence_id: 1, day: 7, kind: 'email', template: 'bump' });
+const enr = { sequence_id: 1, contact_id: 9, current_day: 0, status: 'active' };
+check(nextStep(store, enr).day === 3, 'next step after day 0 is day 3');
+check(isDue(store, enr, 3) === true, 'due when 3 days elapsed');
+check(isDue(store, enr, 2) === false, 'not due before day 3');
+check(nextStep(store, { sequence_id: 1, current_day: 7 }) === null, 'no step after the last');
