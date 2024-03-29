@@ -1,0 +1,10 @@
+'use strict';
+const { Store } = require('../src/store');
+const lines = require('../src/repos/deal_products');
+const { quote } = require('../src/services/dealvalue');
+const store = new Store();
+lines.create(store, { deal_id: 4, product_id: 1, quantity: 10, unit_cents: 12000 });
+lines.create(store, { deal_id: 4, product_id: 2, quantity: 2, unit_cents: 50000 });
+const q = quote(store, 4, 10);
+check(q.subtotal === 220000, 'subtotal = 10*12000 + 2*50000');
+check(q.discount === 22000 && q.total === 198000, '10% discount applied');
